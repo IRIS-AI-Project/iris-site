@@ -1,0 +1,299 @@
+/* Subpixel section seam fixes and mobile composition polish. */
+.voice-section { margin-top: -2px; position: relative; z-index: 1; }
+.inside-section { margin-top: -2px; overflow-x: clip; overflow-y: visible; }
+.inside-wave { top: -3px; left: -2px; width: calc(100% + 4px); }
+.poster-section { margin-top: -2px; overflow-x: clip; overflow-y: visible; }
+.art-sweep { top: -3px; left: -2px; width: calc(100% + 4px); }
+.footer-frame { margin-top: -2px; position: relative; z-index: 1; overflow: visible; }
+.footer-frame::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 8px;
+  background: #f6f4f7;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --pad: 22px;
+    --header-gap: 8px;
+    --hero-composition-scale: 1;
+  }
+  html { scroll-padding-top: 118px; }
+
+  /* Smooth squircle header shell with sleek pill action buttons on mobile. */
+  body .header {
+    --header-compact: calc(var(--header-wide) - 4px);
+    height: calc(106px - 6px * var(--header-progress));
+    top: calc(14px - 2px * var(--header-progress));
+    padding: 10px 16px 8px;
+    grid-template-rows: 44px 36px;
+    row-gap: 4px;
+    border-radius: calc(28px + 12px * var(--header-progress));
+    corner-shape: superellipse(calc(2 - .75 * var(--header-progress)));
+  }
+  body .header::before {
+    box-shadow: 0 12px 32px rgb(0 0 0 / .28), inset 0 0 0 1px rgb(255 255 255 / .09);
+  }
+  body .header .brand { width: calc(90px - 4px * var(--header-progress)); }
+  .header-actions { gap: 8px; }
+  body .header .header-github {
+    height: 40px;
+    min-width: 68px;
+    padding: 0 12px;
+    gap: 5px;
+    border-radius: 999px;
+    corner-shape: round;
+    font-size: 13px;
+  }
+  body .header .header-download {
+    min-height: 40px;
+    height: 40px;
+    padding: 0 14px;
+    gap: 6px;
+    border-radius: 999px;
+    corner-shape: round;
+    font-size: 12.5px;
+  }
+  body .header .header-download svg {
+    width: 16px;
+    height: 16px;
+  }
+  body .header .download-soon {
+    font-size: 9px;
+    opacity: .72;
+  }
+  body .header nav { gap: 26px; font-size: 13px; }
+  body .header[data-footer-docking] {
+    border-radius: var(--dock-radius);
+    corner-shape: round;
+  }
+
+  /* Crisp flex-column hero composition with zero dead vertical voids. */
+  .hero-frame > .hero {
+    height: auto;
+    min-height: min(760px, calc(100svh - var(--hero-frame-inset)));
+    max-height: none;
+    padding: 0 var(--pad) 26px;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-stage {
+    margin-inline: 0;
+    top: 0;
+    height: auto;
+    flex: 1 0 auto;
+    padding-top: 116px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-composition {
+    width: 100%;
+    height: auto;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    transform: none;
+  }
+  .hero h1 {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-with-greeting-art .greeting,
+  [data-direction=volume] .greeting,
+  [data-direction=volume] .hero-with-greeting-art .greeting {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 82%;
+    max-width: 320px;
+    margin: 0 0 -4px -2px;
+  }
+  .hero-with-greeting-art .name-line,
+  [data-direction=volume] .name-line,
+  [data-direction=volume] .hero-with-greeting-art .name-line {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-left: 3%;
+    gap: 12px;
+  }
+  .me, [data-direction=volume] .me { font-size: clamp(46px, 13.5vw, 62px); }
+  .name, [data-direction=volume] .name { font-size: clamp(84px, 25vw, 120px); }
+  .hero-poster,
+  [data-direction=volume] .hero-poster {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(50%, 200px);
+    margin: 14px 2% 18px auto;
+    border-radius: 26px;
+    z-index: 2;
+  }
+  .hero .flora-back {
+    left: -14%;
+    top: 250px;
+    height: 300px;
+    opacity: .9;
+    z-index: 1;
+  }
+  .hero .flora-front,
+  [data-direction=volume] .flora-front {
+    width: 128px;
+    height: 128px;
+    left: auto;
+    top: auto;
+    right: 42%;
+    bottom: 118px;
+    z-index: 1;
+  }
+  .hero .hero-bottom {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: auto;
+    padding-top: 6px;
+    z-index: 4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .hero .hero-bottom p {
+    font-size: 16px;
+    line-height: 1.45;
+    max-width: 24ch;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .hero .hero-bottom .button {
+    padding: 17px 22px;
+    min-height: 54px;
+    font-size: 15px;
+    gap: 20px;
+  }
+  .hero .scroll-cue {
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+    flex: 0 0 auto;
+  }
+
+  /* Section 01: stand Iris cleanly on the wave crossing with flush-left typography. */
+  .voice-section-simple {
+    padding-top: 32px;
+    border-radius: 0 0 30px 30px;
+  }
+  .voice-stage {
+    height: auto;
+    min-height: 320px;
+    margin-top: 22px;
+    padding-bottom: 185px;
+  }
+  .voice-section-simple h2 {
+    position: relative;
+    z-index: 4;
+    font-size: clamp(52px, 16.5vw, 88px);
+    line-height: .94;
+  }
+  .voice-section-simple .voice-art.has-voice-mascot .voice-mascot {
+    width: clamp(205px, 55vw, 240px);
+    bottom: 18px;
+    right: -22px;
+    top: auto;
+  }
+  .voice-floor {
+    top: -54px;
+    height: 84px;
+  }
+  .voice-section-simple .voice-bottom {
+    padding: 20px var(--pad) 40px;
+    gap: 20px;
+  }
+  .voice-section-simple .voice-words {
+    font-size: clamp(34px, 9.6vw, 46px);
+    line-height: 1.03;
+    letter-spacing: -.045em;
+  }
+  .voice-section-simple .voice-words span:nth-child(2),
+  .voice-section-simple .voice-words span:nth-child(3) {
+    margin-left: 0;
+  }
+  .voice-dare {
+    display: block;
+    margin-left: 0;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: var(--brand);
+    opacity: .9;
+  }
+  .voice-section-simple .voice-detail {
+    padding-left: 0;
+  }
+  .voice-section-simple .voice-detail p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #433b4f;
+    max-width: 32ch;
+  }
+
+  /* Section 02: balanced character collage spacing. */
+  .character-section {
+    padding-top: 40px;
+    padding-bottom: 52px;
+  }
+  .character-layout {
+    margin-top: 36px;
+    gap: 36px;
+  }
+  .character-section .character-collage {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: .84;
+    margin: 4px auto 0;
+  }
+
+  /* Breathing room in Team card and single-line footer column symmetry. */
+  .team-section {
+    padding-top: 52px;
+  }
+  .site-footer .footer-grid {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    gap: 32px 14px;
+  }
+  .site-footer .footer-column .footer-link-copy {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  :root { --pad: 18px; }
+  .header-actions { gap: 6px; }
+  body .header .header-github,
+  body .header .header-download {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  body .header nav { gap: 20px; font-size: 12px; }
+  .me, [data-direction=volume] .me { font-size: 42px; }
+  .name, [data-direction=volume] .name { font-size: 76px; }
+  .hero-poster, [data-direction=volume] .hero-poster { width: 48%; }
+  .hero .hero-bottom p { font-size: 14.5px; }
+  .hero .hero-bottom .button { padding: 15px 18px; font-size: 14px; gap: 14px; }
+  .hero .scroll-cue { width: 46px; height: 46px; font-size: 20px; }
+  .voice-section-simple .voice-art.has-voice-mascot .voice-mascot { right: -20px; }
+  .voice-section-simple .voice-words { font-size: 29px; }
+  .site-footer .footer-column .footer-link { font-size: 11.5px; }
+}

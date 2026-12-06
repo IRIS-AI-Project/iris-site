@@ -1,0 +1,14 @@
+dist/
+node_modules/
+qa/
+revisions/
+*.log
+*.pid
+*.vrm
+*.fbx
+*.exe
+*.msi
+.env
+.env.*
+.DS_Store
+Thumbs.db

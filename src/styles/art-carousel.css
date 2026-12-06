@@ -1,0 +1,16 @@
+/* Full posters, native proportions. Only the inner strip moves. */
+.art-carousel { --poster-height: clamp(360px, 38vw, 550px); margin: 54px calc(0px - var(--pad)) 0; }
+.art-viewport { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; padding: 28px 0; outline-offset: -5px; }
+.art-viewport::-webkit-scrollbar { display: none; }
+.art-carousel[data-enhanced] .art-viewport { overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; }
+.art-carousel[data-dragging] .art-viewport { cursor: grabbing; }
+.art-track { position: relative; display: flex; align-items: center; gap: clamp(26px, 3vw, 48px); width: max-content; }
+.art-slide { flex: none; width: min(calc(var(--poster-height) * var(--poster-ratio)), calc(100vw - 64px)); height: var(--poster-height); margin: 0; transform: rotate(var(--poster-angle)); }
+.art-slide > img { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; pointer-events: none; user-select: none; box-shadow: 0 12px 24px #0004; }
+.art-carousel :is(button, .art-viewport):focus-visible { outline: 2px solid var(--lilac); outline-offset: 5px; }
+.art-carousel .art-viewport:focus-visible { outline-offset: -5px; }
+@media (max-width: 760px) {
+  .art-carousel { --poster-height: clamp(340px, 100vw, 440px); margin-top: 32px; }
+  .art-track { gap: 26px; }
+  .art-viewport { padding: 24px 0; }
+}

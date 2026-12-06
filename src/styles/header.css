@@ -1,0 +1,177 @@
+/* The header starts inside the hero frame; Anime.js drives its shared progress. */
+:root {
+  --hero-frame-inset: clamp(8px, .55vw, 11px);
+  --header-gap: 12px;
+  --header-space: 100px;
+  --hero-composition-scale: .9;
+}
+html { scroll-padding-top: 110px; }
+.hero-frame > .hero {
+  height: calc(100svh - var(--hero-frame-inset));
+  min-height: calc(780px * var(--hero-composition-scale) + var(--header-space));
+}
+.hero-stage {
+  position: relative;
+  margin-inline: calc(0px - var(--pad));
+  top: var(--header-space);
+  height: calc(100% - var(--header-space));
+}
+.hero-composition {
+  position: relative;
+  width: calc(100% / var(--hero-composition-scale));
+  height: calc(100% / var(--hero-composition-scale));
+  transform: scale(var(--hero-composition-scale));
+  transform-origin: top left;
+}
+.hero > .etching { width: 100%; height: 100%; }
+@media (min-width: 1101px) {
+  .hero-with-greeting-art .greeting { left: calc(6.2% + var(--pad)); }
+  .hero-with-greeting-art .name-line { left: calc(29% + var(--pad) * .5); }
+  .hero .flora-back { left: calc(8% + var(--pad)); }
+  .hero .hero-bottom { left: calc(2 * var(--pad)); right: calc(2 * var(--pad)); }
+}
+body .header {
+  --header-progress: 0;
+  --header-wide: calc(100% - 2 * (var(--hero-frame-inset) + var(--header-gap)));
+  --header-compact: min(var(--header-wide), max(760px, min(1100px, 58.8vw)));
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  top: calc((var(--hero-frame-inset) + var(--header-gap)) * (1 - var(--header-progress)) + 16px * var(--header-progress));
+  transform: translateX(-50%);
+  width: calc(var(--header-wide) * (1 - var(--header-progress)) + var(--header-compact) * var(--header-progress));
+  height: calc(80px - 16px * var(--header-progress));
+  padding: 0 calc(20px - 6px * var(--header-progress));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: calc(28px - 12px * var(--header-progress));
+  border-radius: calc(var(--radius-shell) - var(--header-gap) + 30px * var(--header-progress));
+  corner-shape: superellipse(calc(2 - var(--header-progress)));
+  isolation: isolate;
+}
+body .header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: rgb(32 32 36 / .76);
+  backdrop-filter: blur(24px) saturate(1.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  box-shadow: 0 12px 36px rgb(0 0 0 / .2), inset 0 1px 0 rgb(255 255 255 / .1);
+  opacity: calc(var(--header-progress) * (1 - var(--dock-blend, 0)));
+  pointer-events: none;
+}
+body .header .brand {
+  width: calc(144px - 36px * var(--header-progress));
+  height: auto;
+  justify-self: start;
+}
+body .header .brand img { width: 100%; height: auto; }
+body .header nav {
+  display: flex;
+  align-items: center;
+  gap: calc(29px - 11px * var(--header-progress));
+  font-size: calc(13.5px - 1px * var(--header-progress));
+  white-space: nowrap;
+}
+body .header nav a { padding: 14px 0; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+body .header .header-github {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 82px;
+  height: calc(48px - 4px * var(--header-progress));
+  padding: 0 13px;
+  border-radius: calc(22px + 16px * var(--header-progress));
+  corner-shape: superellipse(calc(2 - var(--header-progress)));
+  background: #f5f3f8;
+  color: #19171e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.header-github svg { width: 20px; height: 20px; flex-shrink: 0; }
+.github-stars { font-variant-numeric: tabular-nums; }
+.github-thousands {
+  position: relative;
+  display: inline-block;
+  margin-left: -2px;
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 1;
+}
+.github-thousands::after {
+  content: "";
+  position: absolute;
+  inset: -.12em -.2em;
+  background: var(--brand);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 14C6 11 11 10 19 5' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.header-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: calc(48px - 4px * var(--header-progress));
+  padding: 0 calc(20px - 5px * var(--header-progress));
+  border-radius: calc(22px + 16px * var(--header-progress));
+  corner-shape: superellipse(calc(2 - var(--header-progress)));
+  background: var(--lilac);
+  color: #21182f;
+  font-size: calc(12.6px - .6px * var(--header-progress));
+  font-weight: 550;
+  white-space: nowrap;
+  opacity: 1;
+  cursor: default;
+}
+.header-download svg { flex-shrink: 0; }
+.header-download.is-ready { cursor: pointer; }
+.download-soon { font-size: 9px; font-weight: 450; opacity: .68; }
+.download-version { font-size: 10px; font-weight: 500; opacity: .72; }
+@media (min-width: 1700px) {
+  .hero-frame > .hero { min-height: calc(930px * var(--hero-composition-scale) + var(--header-space)); }
+}
+@media (max-width: 1100px) {
+  body .header { gap: 16px; }
+  body .header nav { gap: calc(22px - 6px * var(--header-progress)); font-size: 13px; }
+  body .header .brand { width: calc(130px - 16px * var(--header-progress)); }
+  .download-long { display: none; }
+  .header-download { padding: 0 16px; }
+  .header-actions { gap: 6px; }
+}
+@media (max-width: 700px) {
+  :root { --header-gap: 8px; --header-space: 132px; --hero-composition-scale: 1; }
+  html { scroll-padding-top: 120px; }
+  .hero-frame > .hero { height: calc(840px + var(--header-space)); min-height: 0; }
+  body .header {
+    --header-compact: calc(var(--header-wide) - 4px);
+    height: calc(108px - 10px * var(--header-progress));
+    top: calc(16px - 4px * var(--header-progress));
+    padding: 8px 12px 6px;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 52px 36px;
+    gap: 0 6px;
+    border-radius: calc(32px - var(--header-gap) + 40px * var(--header-progress));
+  }
+  body .header .brand { width: calc(88px - 4px * var(--header-progress)); }
+  body .header .header-github { min-width: 70px; height: 44px; padding: 0 9px; gap: 5px; }
+  body .header nav { grid-row: 2; grid-column: 1 / -1; justify-self: center; gap: 28px; font-size: 12px; }
+  body .header nav a { padding: 10px 0; }
+  .header-actions { grid-column: 2; grid-row: 1; gap: 4px; }
+  .header-download { min-height: 44px; padding: 0 12px; gap: 6px; font-size: 12px; }
+  .header-download svg { width: 17px; height: 17px; }
+  .download-soon { font-size: 8px; }
+}
+@media (max-width: 360px) {
+  body .header { padding-inline: 10px; }
+  body .header .brand { width: 70px; }
+  body .header .header-github { min-width: 64px; padding: 0 7px; gap: 4px; }
+  .header-download { padding-inline: 9px; gap: 5px; }
+  .header-download svg { display: none; }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "iris-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/preview.mjs",
+    "preview:subpath": "node scripts/preview.mjs --base /iris-site/"
+  }
+}

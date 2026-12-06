@@ -1,0 +1,187 @@
+/* Motion decorates the existing hit areas; layout and each control's role stay put. */
+[data-action-motion] {
+  --action-hover: 0;
+  --action-flight: 0;
+  --action-press: 0;
+  --action-pull-x: 0;
+  --action-pull-y: 0;
+  --flight-x: 36;
+  --flight-y: -36;
+  --action-fill: #eceef3;
+  --action-fill-text: #25252c;
+}
+.action-primary,
+.action-turn,
+.action-github { position: relative; isolation: isolate; }
+.action-primary,
+.action-turn { overflow: clip; }
+.action-primary .action-label { font: inherit; line-height: inherit; }
+.action-primary > .action-label,
+.action-primary > .download-label { translate: calc(-1.5px * var(--action-hover) + .6px * var(--action-pull-x)) calc(.4px * var(--action-pull-y) + 1px * var(--action-press)); }
+.action-primary .action-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  scale: calc(1 - .07 * var(--action-press));
+}
+.action-icon-window {
+  display: block;
+  position: relative;
+  overflow: clip;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+.action-glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  line-height: 1;
+  translate: calc(var(--flight-x) * var(--action-flight) * 1px) calc(var(--flight-y) * var(--action-flight) * 1px);
+}
+.action-glyph-echo { translate: calc(var(--flight-x) * (var(--action-flight) - 1) * 1px) calc(var(--flight-y) * (var(--action-flight) - 1) * 1px); }
+.action-glyph svg { display: block; }
+.action-primary .action-icon-window { width: 24px; height: 24px; }
+.action-primary .action-icon-window,
+.action-primary .action-glyph { font-size: inherit; }
+.action-primary .action-ink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: inherit;
+  align-items: center;
+  gap: inherit;
+  padding: inherit;
+  border-radius: 0;
+  background: var(--action-fill);
+  color: var(--action-fill-text);
+  font: inherit;
+  line-height: inherit;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+}
+.action-ink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .1;
+  translate: calc(var(--action-pull-x) * 1px) calc(var(--action-pull-y) * 1px);
+  background: #626570;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='white' stroke-width='1.1'%3E%3Cpath d='M-24 80C32 80 40 8 104 8S178 54 286 32'/%3E%3Cpath d='M-24 94C32 94 40 22 104 22S178 68 286 46'/%3E%3Cpath d='M-24 108C32 108 40 36 104 36S178 82 286 60'/%3E%3C/g%3E%3C/svg%3E") center / max(100%, 260px) max(100%, 80px) no-repeat;
+}
+.action-primary .action-ink .action-label,
+.action-primary .action-ink .download-label,
+.action-primary .action-ink .download-soon { color: inherit; }
+.action-primary .action-ink .action-icon { color: inherit; background: transparent; }
+.action-primary:is(:hover, :focus-visible) { color: #21182f; }
+.action-primary:focus-visible { outline-color: var(--lilac); }
+.hero-bottom .action-primary { --action-rest: var(--lilac); box-shadow: 0 calc(3px * var(--action-hover)) calc(15px * var(--action-hover)) rgb(0 0 0 / calc(.15 * var(--action-hover))); }
+.site-footer .action-primary.footer-cta { --action-rest: var(--footer-action-color); }
+body .header .action-primary.header-download { --action-rest: var(--lilac); }
+/* Matching the surface beneath the reveal prevents a lilac antialiasing fringe.
+   Only the outer button clips the corners; the moving layer has square edges. */
+.hero-bottom .action-primary,
+.site-footer .action-primary.footer-cta,
+body .header .action-primary.header-download {
+  background: color-mix(in srgb, var(--action-rest) calc(100% - 100% * var(--action-hover)), var(--action-fill));
+}
+.site-footer .action-primary.footer-cta .action-icon { width: 38px; height: 38px; border-radius: 14px; corner-shape: superellipse(2); background: transparent; }
+.site-footer .action-primary.footer-cta .action-icon-window { width: 25px; height: 25px; }
+body .header .action-primary.header-download .action-icon { width: 20px; height: 20px; background: transparent; }
+body .header .action-primary.header-download .action-icon-window { width: 20px; height: 20px; }
+.header-download .download-soon {
+  position: relative;
+  padding: 4px 0;
+  opacity: .78;
+  text-decoration: underline;
+  text-decoration-color: rgb(33 24 47 / calc(.38 * var(--action-hover)));
+  text-underline-offset: 4px;
+}
+.header-download .action-ink .download-soon { text-decoration-color: rgb(37 37 44 / calc(.4 * var(--action-hover))); }
+body .header .header-github.action-github {
+  background: color-mix(in srgb, #f5f3f8 calc(100% - 100% * var(--action-hover)), var(--lilac));
+  color: #19171e;
+}
+.action-text { position: relative; }
+.action-text:not(.footer-back)::after,
+.header nav .action-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 5px;
+  border-radius: 0;
+  background: var(--lilac);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C28 0 55 6 84 3Q103 1 119 2' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform: none;
+  clip-path: inset(0 calc((1 - var(--action-hover)) * 100%) 0 0);
+  opacity: min(1, calc(var(--action-hover) * 1.5));
+}
+body .header nav a { transition: color .24s ease; }
+body .header nav a[aria-current="location"] { color: var(--lilac); }
+@media (hover: none), (pointer: coarse) {
+  body .header nav a:hover { color: var(--ink); }
+  body .header nav a[aria-current="location"] { color: var(--lilac); }
+}
+body .header[data-footer-docking="navigation"] nav a::after {
+  left: 50%;
+  right: auto;
+  width: 48px;
+  transform: translateX(-50%);
+  bottom: 6px;
+}
+.team-org.action-text::after { background: var(--brand); bottom: -5px; }
+.action-text .action-text-icon { display: inline-flex; translate: calc(3px * var(--action-hover)) calc(-3px * var(--action-hover)); }
+.footer-back.action-text .action-text-icon { translate: 0 calc(-3px * var(--action-hover)); }
+.footer-back.action-text::before { content: ''; position: absolute; right: -6px; top: calc(50% - 15px); width: 30px; height: 30px; border-radius: 11px; corner-shape: superellipse(2); background: #c0a2f518; opacity: var(--action-hover); scale: calc(.7 + .3 * var(--action-hover)); }
+.action-brand img { rotate: calc(-2deg * var(--action-hover)); scale: calc(1 + .025 * var(--action-hover)); transform-origin: left center; }
+.action-turn.gallery-turn { --action-rest: #e7dcef; color: #514063; background: color-mix(in srgb, var(--action-rest) calc(100% - 100% * var(--action-hover)), var(--action-fill)); }
+.action-turn.gallery-turn:is([data-gallery-step="1"], [data-lightbox-step="1"]) { --action-rest: var(--lilac); }
+.action-turn { position: relative; isolation: isolate; }
+.action-turn > .action-icon,
+.action-turn .action-ink > .action-icon { display: block; width: 88px; height: 42px; }
+.action-turn .action-icon-window { width: 100%; height: 100%; }
+.action-turn .action-glyph svg { width: 100%; height: 100%; }
+.action-turn .action-ink { position: absolute; inset: 0; z-index: 1; padding: inherit; display: grid; place-items: center; background: var(--action-fill); color: var(--action-fill-text); border-radius: 0; pointer-events: none; clip-path: inset(0 100% 0 0); }
+.lightbox-actions .action-turn > .action-icon,
+.lightbox-actions .action-turn .action-ink > .action-icon { width: 46px; height: 25px; }
+.action-close.close-dialog { background: color-mix(in srgb, #f6f4f7 calc(100% - 100% * var(--action-hover)), #d5baf6); }
+.action-close > svg { rotate: calc(90deg * var(--action-hover)); scale: calc(1 - .1 * var(--action-press)); }
+.action-scroll.scroll-cue { position: relative; background: rgb(192 162 245 / calc(.16 * var(--action-hover))); border-color: rgb(192 162 245 / calc(.16 + .55 * var(--action-hover))); }
+.action-scroll > .action-icon { width: 30px; height: 36px; display: block; }
+.action-card .gallery-card-foot { background: color-mix(in srgb, white calc(100% - 100% * var(--action-hover)), #eee4fb); }
+.action-card .gallery-card-foot > svg { scale: calc(1 + .12 * var(--action-hover)); rotate: calc(-7deg * var(--action-hover)); }
+.action-person .team-person-name > svg { translate: calc(3px * var(--action-hover)) calc(-3px * var(--action-hover)); rotate: calc(5deg * var(--action-hover)); }
+.action-person .team-person-name { color: color-mix(in srgb, #202024 calc(100% - 100% * var(--action-hover)), #695b86); }
+.action-poster .poster-seal { rotate: calc(8deg * var(--action-hover)); scale: calc(1 + .035 * var(--action-hover)); }
+.action-mascot .mascot-motion-hint { opacity: var(--action-hover); scale: calc(.8 + .2 * var(--action-hover)); border-radius: 11px; corner-shape: superellipse(2); box-shadow: 0 2px 10px #21182f1a; }
+.action-mascot[aria-pressed="true"] .mascot-motion-hint,
+.action-mascot:focus-visible .mascot-motion-hint { opacity: 1; scale: 1; }
+.action-contact .footer-contact-word-art { scale: calc(1 + .035 * var(--action-hover) - .025 * var(--action-press)); rotate: calc(-2deg * var(--action-hover)); }
+@media (max-width: 700px) {
+  .action-turn > .action-icon,
+  .action-turn .action-ink > .action-icon { width: 73px; height: 35px; }
+  .lightbox-actions .action-turn > .action-icon,
+  .lightbox-actions .action-turn .action-ink > .action-icon { width: 34px; height: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-action-motion] { --action-pull-x: 0 !important; --action-pull-y: 0 !important; --action-flight: 0 !important; --action-press: 0 !important; }
+  .action-primary > .action-label,
+  .action-primary > .download-label,
+  .action-text .action-text-icon,
+  .action-person .team-person-name > svg { translate: none; rotate: none; }
+  .action-close > svg,
+  .action-brand img,
+  .action-contact .footer-contact-word-art,
+  .action-poster .poster-seal,
+  .action-card .gallery-card-foot > svg { scale: 1; rotate: none; }
+  .action-mascot .mascot-motion-hint { scale: 1; }
+}

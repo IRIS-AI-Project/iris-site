@@ -1,0 +1,135 @@
+/* Refined typographic scale and layout polish for the copy comparison version. */
+.hero-bottom p {
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+.voice-section-simple .voice-detail p {
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.6;
+}
+.character-section .capability h3 {
+  font-size: clamp(26px, 2.25vw, 36px);
+  line-height: 1.14;
+}
+.character-section .capability p {
+  font-size: clamp(16.5px, 1.2vw, 19px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.character-section .cap-number {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 7px;
+}
+.character-section .cap-number svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex: none;
+}
+.inside-section .inside-heading p {
+  font-size: clamp(16px, 1.2vw, 19px);
+  max-width: 360px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.gallery-sticker > .gallery-sticker-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  transform: translateY(2px);
+}
+.gallery-sticker .gallery-sticker-arrow {
+  font-size: 20px;
+  line-height: 1;
+  padding-top: 0;
+}
+.team-copy p {
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.65;
+  max-width: 460px;
+}
+.site-footer .footer-column h3 {
+  font-size: 12px;
+}
+.site-footer .footer-column .footer-link {
+  min-height: 54px;
+  font-size: clamp(14px, 1.15vw, 16px);
+}
+.site-footer .footer-invitation h2 {
+  margin-top: 0;
+}
+.site-footer .footer-note {
+  font-size: 13px;
+  max-width: 340px;
+}
+.site-footer .footer-bottom {
+  font-size: 12.5px;
+}
+
+@media (max-width: 1100px) {
+  .character-section .capability h3 { font-size: clamp(23px, 2.7vw, 30px); }
+  .site-footer .footer-column .footer-link { font-size: 14px; }
+}
+
+@media (max-width: 900px) {
+  .character-section .character-collage { margin: 32px auto 12px; }
+}
+
+@media (max-width: 700px) {
+  .character-section .cap-number { padding-top: 4px; }
+  .character-section .cap-number svg { width: 19px; height: 19px; }
+  .hero-bottom p { font-size: 15.5px; max-width: 28ch; }
+  .voice-section-simple .voice-detail p { font-size: 15px; }
+  .character-section .capability h3 { font-size: clamp(22px, 5vw, 28px); }
+  .character-section .capability p { font-size: 15.5px; }
+  .inside-section .inside-heading p { font-size: 15.5px; max-width: 300px; }
+  .gallery-sticker > .gallery-sticker-text { font-size: 11px; gap: 2px; transform: translateY(1px); }
+  .gallery-sticker .gallery-sticker-arrow { font-size: 15px; }
+  .team-copy p { font-size: 16px; }
+  .site-footer .footer-column h3 { font-size: 11px; }
+  .site-footer .footer-column .footer-link { min-height: 48px; font-size: clamp(12.5px, 3.4vw, 14.5px); }
+  .site-footer .footer-note { font-size: 11.5px; }
+  .site-footer .footer-bottom { font-size: 11.5px; }
+}
+
+@media (min-width: 1101px) {
+  .footer-frame {
+    min-height: calc(100svh + 156px - var(--seat-width) * .683);
+    display: flex;
+    flex-direction: column;
+  }
+  .site-footer {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: clamp(88px, 10svh, 132px);
+    padding-bottom: 20px;
+  }
+  .site-footer .footer-column:first-child { padding-top: clamp(64px, 7.2svh, 104px); }
+  .site-footer .footer-column-right { padding-top: clamp(32px, 4.2svh, 58px); }
+  .site-footer .footer-invitation {
+    padding-top: clamp(2px, 1.2svh, 18px);
+    transform: translate3d(0, calc((1 - var(--footer-join, 0)) * 44px), 0);
+    will-change: transform;
+  }
+  .site-footer .footer-cta { margin-top: clamp(16px, 2.2svh, 28px); }
+  .site-footer .footer-signature {
+    margin-top: auto;
+    padding-top: 12px;
+    padding-bottom: 4px;
+  }
+  .site-footer .footer-wordmark-link { width: min(54%, 50svh, 660px); }
+  .site-footer .footer-bottom { margin-top: 8px; padding-top: 16px; }
+}
