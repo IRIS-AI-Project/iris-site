@@ -23,10 +23,11 @@
   border-radius: inherit;
   corner-shape: var(--corner-shape);
   overflow: hidden;
+  background: #2b2636;
   box-shadow: 0 8px 18px #0003, 0 24px 48px #0004;
   transform-origin: 50% 60%;
   backface-visibility: hidden;
 }
 .poster-card[data-position=front] { z-index: 2; transform: translateX(0%) translateY(0%) rotate(6deg) scale(1); }
 .poster-card[data-position=back] { z-index: 1; transform: translateX(-6%) translateY(4%) rotate(-8deg) scale(.94); }
-.poster-stack .poster-card img { width: 100%; height: auto; aspect-ratio: auto; border-radius: 0; }
+.poster-stack .poster-card img { width: 100%; height: auto; aspect-ratio: auto; border-radius: 0; color: transparent; }

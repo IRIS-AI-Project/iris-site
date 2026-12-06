@@ -79,5 +79,12 @@
   addEventListener('pageshow', sync);
   settle();
   sync();
-  Promise.all(cards.map(card => card.querySelector('img').decode().catch(() => {}))).then(() => { ready = true; sync(); });
+  const frontImg = front.querySelector('img');
+  const backImg = cards.find(card => card !== front)?.querySelector('img');
+  const warmBack = () => {
+    if (!backImg) return Promise.resolve();
+    backImg.loading = 'eager';
+    return backImg.decode().catch(() => {});
+  };
+  frontImg.decode().catch(() => {}).then(warmBack).then(() => { ready = true; sync(); });
 })();

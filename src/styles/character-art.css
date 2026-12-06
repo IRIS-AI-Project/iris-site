@@ -92,6 +92,8 @@
   object-fit: cover;
   box-shadow: none;
   transform: none;
+  background: #2b2636;
+  color: transparent;
 }
 .character-print .eyes-poster { object-position: center 34%; clip-path: polygon(0 0, 100% 0, 100% 84%, 88% 100%, 0 100%); }
 .character-print .pixel-poster { object-position: 54% 50%; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%, 0 10%); }

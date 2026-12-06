@@ -23,6 +23,8 @@
   <meta name="twitter:image" content="https://iris-ai-project.github.io/iris-site/assets/og-preview.jpg">
   <link rel="icon" href="./assets/iris-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="preload" as="image" href="./assets/greeting-furry.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/poster-rise.webp" fetchpriority="high">
   <link rel="stylesheet" href="./styles/style.css">
   <link rel="stylesheet" href="./styles/refinements.css">
   <link rel="stylesheet" href="./styles/header.css">
@@ -80,15 +82,15 @@
       <div class="hero-composition">
       <div class="portal" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <div class="hero-flora flora-back" aria-hidden="true"><img src="./assets/flora-left.webp" alt="" width="782" height="1536" decoding="async"></div>
+      <div class="hero-flora flora-back" aria-hidden="true"><img src="./assets/flora-left.webp" alt="" width="782" height="1536" decoding="async" fetchpriority="low"></div>
       <h1 id="hero-heading"><span class="greeting" data-intro><svg class="greeting-art" viewBox="0 376 1254 506" width="1254" height="506" role="img" aria-label="Здорово!"><image href="./assets/greeting-furry.webp" width="1254" height="1254"/></svg></span><span class="name-line"><span class="me" data-intro><span class="me-label">я</span></span> <span class="name" data-intro>Ирис</span></span></h1>
       <button class="hero-poster poster-stack" type="button" aria-label="Поменять постеры местами" data-intro data-front="rise">
         <span class="poster-drift">
-          <span class="poster-card" data-poster="glitch" data-position="back"><img src="./assets/poster-glitch.webp" alt="Коллаж Ирис с крупной типографикой и пиксельным распадом" width="1122" height="1402" decoding="async" draggable="false"></span>
+          <span class="poster-card" data-poster="glitch" data-position="back"><img src="./assets/poster-glitch.webp" alt="Коллаж Ирис с крупной типографикой и пиксельным распадом" width="1122" height="1402" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></span>
           <span class="poster-card" data-poster="rise" data-position="front"><img src="./assets/poster-rise.webp" alt="Ирис тянется навстречу на фоне сиреневого неба — постер Rise above with Iris" width="1086" height="1448" fetchpriority="high" draggable="false"></span>
         </span>
       </button>
-      <div class="hero-flora flora-front" aria-hidden="true"><img src="./assets/iris-flower-single.webp" alt="" width="1254" height="1254" decoding="async"></div>
+      <div class="hero-flora flora-front" aria-hidden="true"><img src="./assets/iris-flower-single.webp" alt="" width="1254" height="1254" decoding="async" fetchpriority="low"></div>
       <div class="hero-bottom" data-intro><div><p>Поболтать, поспорить о коде <br>и разобрать задачу</p><a class="button primary" href="#about">Давай знакомиться <span aria-hidden="true">↗</span></a></div><a class="scroll-cue" href="#about" aria-label="Дальше — знакомство">↓</a></div>
       </div>
       </div>

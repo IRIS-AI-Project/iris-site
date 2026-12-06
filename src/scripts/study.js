@@ -244,3 +244,35 @@
   });
   document.documentElement.dataset.ready='true';
 })();
+
+/* Silent retry for transient image load failures without changing visual state. */
+(() => {
+  const MAX_RETRIES = 3;
+  const retryTimers = new WeakMap();
+  const scheduleRetry = img => {
+    if (!(img instanceof HTMLImageElement) || !img.isConnected) return;
+    const raw = img.getAttribute('src');
+    if (!raw || raw.startsWith('data:')) return;
+    const attempt = Number(img.dataset.retryCount || 0) + 1;
+    if (attempt > MAX_RETRIES) return;
+    img.dataset.retryCount = String(attempt);
+    const baseSrc = (img.hasAttribute('data-motion-src') ? raw : (img.dataset.origSrc || raw)).replace(/([?&])r=\d+$/, '');
+    if (!img.hasAttribute('data-motion-src') && !img.dataset.origSrc) img.dataset.origSrc = baseSrc;
+    clearTimeout(retryTimers.get(img));
+    retryTimers.set(img, setTimeout(() => {
+      if (!img.isConnected || (img.complete && img.naturalWidth > 0)) return;
+      const sep = baseSrc.includes('?') ? '&' : '?';
+      img.src = `${baseSrc}${sep}r=${attempt}`;
+    }, 700 * attempt));
+  };
+  document.addEventListener('error', event => {
+    if (event.target instanceof HTMLImageElement) scheduleRetry(event.target);
+  }, true);
+  const recoverBroken = () => {
+    document.querySelectorAll('img').forEach(img => {
+      if (img.loading !== 'lazy' && img.complete && img.naturalWidth === 0) scheduleRetry(img);
+    });
+  };
+  addEventListener('online', recoverBroken);
+  addEventListener('pageshow', recoverBroken);
+})();

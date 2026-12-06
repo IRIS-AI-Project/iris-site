@@ -309,6 +309,6 @@
     if (!entries.some(entry => entry.isIntersecting)) return;
     cards.forEach(card => { card.querySelector('img').loading = 'eager'; });
     preload.disconnect();
-  }, { rootMargin: '300px' });
+  }, { rootMargin: '700px' });
   preload.observe(gallery);
 })();

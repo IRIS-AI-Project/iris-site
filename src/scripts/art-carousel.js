@@ -26,6 +26,7 @@
   let moving = false;
   let pending = 0;
   let visible = false;
+  let nearViewport = false;
   let paused = false;
   let gesture;
   let generation = 0;
@@ -51,6 +52,7 @@
     record();
   };
   const warm = () => {
+    if (!nearViewport) return;
     for (let offset = -2; offset <= 2; offset++) {
       const image = slides[index + offset]?.querySelector('img');
       if (image) image.loading = 'eager';
@@ -147,6 +149,13 @@
   const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (!visible && moving) realign(); else schedule(); }, { threshold: .15 });
   observer.observe(carousel);
   new ResizeObserver(realign).observe(viewport);
+  const warmObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    nearViewport = true;
+    warm();
+    warmObserver.disconnect();
+  }, { rootMargin: '650px 0px' });
+  warmObserver.observe(carousel);
   carousel.dataset.enhanced = 'true';
   realign();
 })();
