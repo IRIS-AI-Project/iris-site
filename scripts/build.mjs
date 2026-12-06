@@ -92,6 +92,18 @@ html = html.replace(
     return `${attr}="${relPath}?v=${hash}"`;
   }
 );
+html = html.replace(
+  /(<meta[^>]+(?:property="og:image"|name="twitter:image")[^>]+content="[^"?]+)(\/assets\/[^"?]+)(")/g,
+  (match, prefix, assetPath, suffix) => {
+    const cleanRel = assetPath.slice(1);
+    const absPath = path.join(distDir, cleanRel);
+    if (!fs.existsSync(absPath)) {
+      throw new Error(`Referenced meta image missing during build: ${assetPath}`);
+    }
+    const hash = fileHash8(absPath);
+    return `${prefix}${assetPath}?v=${hash}${suffix}`;
+  }
+);
 fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
 
 const stats = collectStats(distDir);
